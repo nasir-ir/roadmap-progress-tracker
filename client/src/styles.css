@@ -1,0 +1,49 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #edf1f7;
+  background: #0d1017;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.app-shell {
+  display: grid;
+  min-height: 100vh;
+  padding: 32px;
+  place-items: center;
+}
+
+.welcome-card {
+  width: min(560px, 100%);
+  padding: 32px;
+  border: 1px solid #262e3c;
+  border-radius: 16px;
+  background: #141923;
+}
+
+.eyebrow {
+  color: #9aa8ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+h1 {
+  margin: 12px 0;
+  font-size: clamp(28px, 5vw, 42px);
+}
+
+p {
+  color: #aeb8c9;
+  line-height: 1.7;
+}
