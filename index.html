@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10131b" />
+  <title>Project NOVA — Learning Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <div class="brand-name">PROJECT NOVA</div>
+          <div class="brand-sub">FULL STACK ROADMAP</div>
+        </div>
+      </div>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-view="stack"><span class="nav-icon">⌘</span> Tech Stack</button>
+        <button class="nav-item" data-view="roadmap"><span class="nav-icon">⌁</span> Roadmap</button>
+        <button class="nav-item" data-view="projects"><span class="nav-icon">▣</span> Projects</button>
+        <button class="nav-item" data-view="tracker"><span class="nav-icon">☷</span> Tracker <span class="nav-count"
+            id="nav-count">0%</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-label">YOUR TRACK</div>
+        <div class="track-card"><span class="track-dot"></span>
+          <div><strong>Node.js Track</strong><small>JavaScript · TypeScript · Node</small></div>
+        </div>
+        <div class="sidebar-actions">
+          <button id="export-btn" class="side-action">↓ Export backup</button>
+          <button id="import-btn" class="side-action">↑ Import backup</button>
+          <input type="file" id="import-file" accept="application/json" hidden>
+        </div>
+        <div class="version">VERSION 1.0 <span>·</span> DEC 2026</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>PROJECT NOVA</span><i>/</i><strong id="page-crumb">Overview</strong></div>
+        <div class="top-actions"><span class="save-indicator"><span class="save-dot"></span> Saved locally</span><button
+            class="icon-button" id="help-btn" title="About this tracker">?</button></div>
+      </header>
+      <div class="content" id="content"></div>
+      <footer class="footer">Built for consistent progress, not perfect streaks. <span>PROJECT NOVA</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal"><button class="modal-close" id="modal-close">×</button>
+      <div class="eyebrow">A QUICK NOTE</div>
+      <h2>Your progress belongs to you.</h2>
+      <p>Project NOVA stores your checklist data in this browser using localStorage. It is not synced to an account or
+        server. Export a JSON backup periodically, especially before clearing browser data or moving to another device.
+      </p><button class="primary-btn" id="modal-ok">Got it</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+
+</html>
