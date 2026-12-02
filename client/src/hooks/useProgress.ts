@@ -1,3 +1,8 @@
+/**
+ * useProgress hook
+ * Owns the learning progress state and derives completion statistics from roadmap data.
+ * It keeps progress logic out of page components so every page reads and updates one shared state.
+ */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { dsa, modules, projects } from '../data/roadmap';
 import { emptyProgress, loadProgress, saveProgress, type ProgressState } from '../utils/storage';
@@ -21,7 +26,7 @@ export function useProgress() {
     return list.length ? Math.round((done / list.length) * 100) : 0;
   }, [progress.topics, topics]);
 
-  const projectFeatureCount = projects.reduce((total, project, index) => total + (progress.features[index] ?? []).filter(Boolean).length, 0);
+  const projectFeatureCount = projects.reduce((total, _project, index) => total + (progress.features[index] ?? []).filter(Boolean).length, 0);
   const totalFeatures = projects.reduce((total, project) => total + project.features.length, 0);
   const dsaCompleted = dsa.filter((_, index) => progress.dsa[index]).length;
 
