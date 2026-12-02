@@ -1069,3 +1069,84 @@ button {
   font-size: 10px;
   line-height: 1.5;
 }
+
+
+/* The roadmap module header is a button but keeps the existing card layout. */
+.module-toggle-row {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.module-toggle-row:focus-visible,
+.tracker-module-head:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+.project-body h2 {
+  font: 600 16px 'Space Grotesk';
+  margin: 0;
+}
+
+
+/* Make the Topic Tracker module header fill its card and remove browser button defaults. */
+.tracker-module-head {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+}
+
+/* Draw consistent chevrons with CSS so they do not depend on text glyph rendering. */
+.chevron {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
+  border-right: 2px solid #8d9bb2;
+  border-bottom: 2px solid #8d9bb2;
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
+}
+.chevron {
+  margin: -5px 5px 0 3px;
+}
+.chevron.is-open {
+  transform: rotate(225deg);
+  margin-top: 5px;
+}
+.module-toggle {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #1a2230;
+  margin: 0 4px 0 0;
+}
+
+/* Keep the Roadmap arrow separate from its button container so its rotation stays centered. */
+.module-toggle-chevron {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #aab6c9;
+  border-bottom: 2px solid #aab6c9;
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
+  margin-top: -5px;
+}
+
+.module-toggle-chevron.is-open {
+  transform: rotate(225deg);
+  margin-top: 5px;
+}
+
+/* Technology logos stay aligned with their labels; the text fallback covers tools without a logo. */
+.stack-link {
+  min-height: 32px;
+}
