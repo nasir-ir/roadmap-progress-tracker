@@ -1,49 +1,209 @@
 /**
- * useProgress hook
- * Owns the learning progress state and derives completion statistics from roadmap data.
- * It keeps progress logic out of page components so every page reads and updates one shared state.
+ * useProgress
+ *
+ * Owns the app's learning progress and calculates the statistics shown by each page.
+ * Components call the returned functions instead of editing saved progress directly.
  */
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
+
 import { dsa, modules, projects } from '../data/roadmap';
-import { emptyProgress, loadProgress, saveProgress, type ProgressState } from '../utils/storage';
+import {
+  emptyProgress,
+  loadProgress,
+  saveProgress,
+} from '../utils/storage';
+import type { ProgressState } from '../utils/storage';
+
+interface Topic {
+  id: string;
+  name: string;
+  module: number;
+  group: string;
+}
 
 export function useProgress() {
+  // Load existing progress once when the hook is first used.
   const [progress, setProgress] = useState<ProgressState>(loadProgress);
-  useEffect(() => { saveProgress(progress); }, [progress]);
 
-  const topics = useMemo(() => modules.flatMap((module, moduleIndex) =>
-    Object.entries(module.groups).flatMap(([group, items], groupIndex) =>
-      items.map((name, topicIndex) => ({ id: `${moduleIndex}:${groupIndex}:${topicIndex}`, name, module: moduleIndex, group })),
-    ),
-  ), []);
+  // Persist every progress update so a page refresh does not lose completed work.
+  useEffect(() => {
+    saveProgress(progress);
+  }, [progress]);
 
-  const completedTopics = topics.filter((topic) => progress.topics[topic.id]).length;
+  /**
+   * Creates a flat topic list from the nested roadmap data.
+   *
+   * The IDs are based on module, group and topic indexes. Keep this format stable:
+   * saved completion values use these IDs as their keys.
+   */
+  const topics = useMemo<Topic[]>(() => {
+    const allTopics: Topic[] = [];
+
+    modules.forEach((module, moduleIndex) => {
+      const topicGroups = Object.entries(module.groups);
+
+      topicGroups.forEach(([groupName, topicNames], groupIndex) => {
+        topicNames.forEach((topicName, topicIndex) => {
+          allTopics.push({
+            id: `${moduleIndex}:${groupIndex}:${topicIndex}`,
+            name: topicName,
+            module: moduleIndex,
+            group: groupName,
+          });
+        });
+      });
+    });
+
+    return allTopics;
+  }, []);
+
+  const completedTopics = topics.filter((topic) => {
+    return Boolean(progress.topics[topic.id]);
+  }).length;
+
   const totalTopics = topics.length;
-  const totalPercent = totalTopics ? Math.round((completedTopics / totalTopics) * 100) : 0;
+
+  const totalPercent = totalTopics === 0
+    ? 0
+    : Math.round((completedTopics / totalTopics) * 100);
+
+  /**
+   * Calculates the completion percentage for one roadmap module.
+   */
   const modulePercent = useCallback((moduleIndex: number) => {
-    const list = topics.filter((topic) => topic.module === moduleIndex);
-    const done = list.filter((topic) => progress.topics[topic.id]).length;
-    return list.length ? Math.round((done / list.length) * 100) : 0;
+    const moduleTopics = topics.filter((topic) => {
+      return topic.module === moduleIndex;
+    });
+
+    const completedInModule = moduleTopics.filter((topic) => {
+      return Boolean(progress.topics[topic.id]);
+    }).length;
+
+    if (moduleTopics.length === 0) {
+      return 0;
+    }
+
+    return Math.round((completedInModule / moduleTopics.length) * 100);
   }, [progress.topics, topics]);
 
-  const projectFeatureCount = projects.reduce((total, _project, index) => total + (progress.features[index] ?? []).filter(Boolean).length, 0);
-  const totalFeatures = projects.reduce((total, project) => total + project.features.length, 0);
-  const dsaCompleted = dsa.filter((_, index) => progress.dsa[index]).length;
+  const projectFeatureCount = projects.reduce((total, project, projectIndex) => {
+    const completedFeatures = progress.features[projectIndex] ?? [];
+    const completedCount = completedFeatures.filter(Boolean).length;
 
-  const toggleTopic = (id: string, checked: boolean) => setProgress((current) => {
-    const completionDates = { ...current.completionDates };
-    if (checked) completionDates[id] = new Date().toISOString(); else delete completionDates[id];
-    return { ...current, topics: { ...current.topics, [id]: checked }, completionDates };
-  });
-  const toggleFeature = (projectIndex: number, featureIndex: number, checked: boolean) => setProgress((current) => {
-    const features = [...(current.features[projectIndex] ?? [])]; features[featureIndex] = checked;
-    return { ...current, features: { ...current.features, [projectIndex]: features } };
-  });
-  const toggleDsa = (index: number, checked: boolean) => setProgress((current) => ({ ...current, dsa: { ...current.dsa, [index]: checked } }));
-  const importProgress = (incoming: Partial<ProgressState>) => setProgress({
-    topics: incoming.topics ?? {}, features: incoming.features ?? {}, dsa: incoming.dsa ?? {}, notes: incoming.notes ?? {}, completionDates: incoming.completionDates ?? {},
-  });
-  const resetProgress = () => setProgress(emptyProgress);
+    return total + completedCount;
+  }, 0);
 
-  return { progress, topics, completedTopics, totalTopics, totalPercent, modulePercent, projectFeatureCount, totalFeatures, dsaCompleted, toggleTopic, toggleFeature, toggleDsa, importProgress, resetProgress };
+  const totalFeatures = projects.reduce((total, project) => {
+    return total + project.features.length;
+  }, 0);
+
+  const dsaCompleted = dsa.filter((_, topicIndex) => {
+    return Boolean(progress.dsa[topicIndex]);
+  }).length;
+
+  /**
+   * Marks a roadmap topic complete or incomplete.
+   * Completion dates are used by the weekly activity chart.
+   */
+  function toggleTopic(topicId: string, isComplete: boolean) {
+    setProgress((currentProgress) => {
+      const completionDates = { ...currentProgress.completionDates };
+
+      if (isComplete) {
+        completionDates[topicId] = new Date().toISOString();
+      } else {
+        delete completionDates[topicId];
+      }
+
+      return {
+        ...currentProgress,
+        topics: {
+          ...currentProgress.topics,
+          [topicId]: isComplete,
+        },
+        completionDates,
+      };
+    });
+  }
+
+  /**
+   * Updates one feature inside a project's checklist.
+   */
+  function toggleFeature(
+    projectIndex: number,
+    featureIndex: number,
+    isComplete: boolean,
+  ) {
+    setProgress((currentProgress) => {
+      const projectFeatures = [
+        ...(currentProgress.features[projectIndex] ?? []),
+      ];
+
+      projectFeatures[featureIndex] = isComplete;
+
+      return {
+        ...currentProgress,
+        features: {
+          ...currentProgress.features,
+          [projectIndex]: projectFeatures,
+        },
+      };
+    });
+  }
+
+  /**
+   * Updates one item in the separate DSA checklist.
+   */
+  function toggleDsa(topicIndex: number, isComplete: boolean) {
+    setProgress((currentProgress) => ({
+      ...currentProgress,
+      dsa: {
+        ...currentProgress.dsa,
+        [topicIndex]: isComplete,
+      },
+    }));
+  }
+
+  /**
+   * Replaces the current progress with values from an imported backup.
+   * Missing fields are filled with empty objects for compatibility.
+   */
+  function importProgress(incomingProgress: Partial<ProgressState>) {
+    setProgress({
+      topics: incomingProgress.topics ?? {},
+      features: incomingProgress.features ?? {},
+      dsa: incomingProgress.dsa ?? {},
+      notes: incomingProgress.notes ?? {},
+      completionDates: incomingProgress.completionDates ?? {},
+    });
+  }
+
+  /**
+   * Clears all progress and returns the tracker to its initial state.
+   */
+  function resetProgress() {
+    setProgress(emptyProgress);
+  }
+
+  return {
+    progress,
+    topics,
+    completedTopics,
+    totalTopics,
+    totalPercent,
+    modulePercent,
+    projectFeatureCount,
+    totalFeatures,
+    dsaCompleted,
+    toggleTopic,
+    toggleFeature,
+    toggleDsa,
+    importProgress,
+    resetProgress,
+  };
 }
