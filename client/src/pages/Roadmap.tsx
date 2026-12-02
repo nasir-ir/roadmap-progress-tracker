@@ -29,7 +29,7 @@ export function Roadmap({ modulePercent, onOpenTracker }: RoadmapProps) {
             <span className="module-number">{String(index + 1).padStart(2, '0')}</span>
             <span className="module-info"><strong>{module.title}</strong><small>{module.desc}</small></span>
             <span className="module-progress"><ProgressBar value={percent} /><small>{percent}% · {count} topics</small></span>
-            <span className={isOpen ? "module-toggle is-open" : "module-toggle"} aria-hidden="true" />
+            <span className="module-toggle" aria-hidden="true">{isOpen ? "⌃" : "⌄"}</span>
           </button>
           {isOpen && <div className="module-details">
             {Object.entries(module.groups).map(([group, topics]) => <div key={group}><strong>{group}</strong><ul>{topics.map((topic) => <li key={topic}>{topic}</li>)}</ul></div>)}
