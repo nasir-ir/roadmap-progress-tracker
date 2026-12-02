@@ -8,29 +8,15 @@ export interface ProgressState {
   completionDates: Record<string, string>;
 }
 
-export const emptyProgress: ProgressState = {
-  topics: {},
-  features: {},
-  dsa: {},
-  notes: {},
-  completionDates: {},
-};
+export const emptyProgress: ProgressState = { topics: {}, features: {}, dsa: {}, notes: {}, completionDates: {} };
 
 export function loadProgress(): ProgressState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return emptyProgress;
     const saved = JSON.parse(raw) as Partial<ProgressState>;
-    return {
-      topics: saved.topics ?? {},
-      features: saved.features ?? {},
-      dsa: saved.dsa ?? {},
-      notes: saved.notes ?? {},
-      completionDates: saved.completionDates ?? {},
-    };
-  } catch {
-    return emptyProgress;
-  }
+    return { topics: saved.topics ?? {}, features: saved.features ?? {}, dsa: saved.dsa ?? {}, notes: saved.notes ?? {}, completionDates: saved.completionDates ?? {} };
+  } catch { return emptyProgress; }
 }
 
 export function saveProgress(progress: ProgressState): void {
