@@ -1,3 +1,8 @@
+/**
+ * Overview page
+ * Summarizes roadmap progress, weekly activity and suggested next steps.
+ * It gives learners one place to understand their current progress and choose what to do next.
+ */
 import { useMemo } from 'react';
 import { dsa, modules } from '../data/roadmap';
 import type { View } from '../components/layout/Sidebar';
@@ -24,7 +29,7 @@ export function Overview({ progress, completedTopics, totalTopics, totalPercent,
   const maxActivity = Math.max(1, ...activity.map((day) => day.count));
   const nextModuleIndex = modules.findIndex((_, index) => modulePercent(index) < 100);
   const nextModule = nextModuleIndex < 0 ? null : modules[nextModuleIndex];
-  const nextTopic = nextModule && Object.entries(nextModule.groups).flatMap(([group, items], groupIndex) => items.map((name, topicIndex) => ({ name, id: `${nextModuleIndex}:${groupIndex}:${topicIndex}` }))).find((topic) => !progress.topics[topic.id]);
+  const nextTopic = nextModule && Object.entries(nextModule.groups).flatMap(([, items], groupIndex) => items.map((name, topicIndex) => ({ name, id: `${nextModuleIndex}:${groupIndex}:${topicIndex}` }))).find((topic) => !progress.topics[topic.id]);
   const dsaCount = dsa.filter((_, index) => progress.dsa[index]).length;
   return <>
     <PageHeading kicker="YOUR LEARNING WORKSPACE" title="Build your engineering skills." description="A practical path from web foundations to production-ready full-stack development." extra={<span className="date-pill">NODE.JS SPECIALIZATION · V2.0</span>} />
