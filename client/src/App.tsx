@@ -52,9 +52,6 @@ function App() {
     }
   };
 
-  const pageTitle: Record<View, string> = {
-    overview: 'Overview', stack: 'Tech Stack', roadmap: 'Roadmap', projects: 'Projects', tracker: 'Topic Tracker',
-  };
 
   return <div className="app-shell">
     <Sidebar currentView={currentView} progress={progress.totalPercent} isOpen={sidebarOpen} onNavigate={navigate} />
