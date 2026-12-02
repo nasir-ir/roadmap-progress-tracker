@@ -1069,3 +1069,23 @@ button {
   font-size: 10px;
   line-height: 1.5;
 }
+
+
+/* The roadmap module header is a button but keeps the existing card layout. */
+.module-toggle-row {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.module-toggle-row:focus-visible,
+.tracker-module-head:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+.project-body h2 {
+  font: 600 16px 'Space Grotesk';
+  margin: 0;
+}
