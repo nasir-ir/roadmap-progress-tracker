@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import type { ProgressState } from './utils/storage';
 import { Sidebar, type View } from './components/layout/Sidebar';
 import { Topbar } from './components/layout/Topbar';
 import { Overview } from './pages/Overview';
@@ -21,7 +22,7 @@ function App() {
     try {
       const data: unknown = JSON.parse(await file.text());
       if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid backup');
-      const incoming = ('state' in data ? data.state : data) as Record<string, unknown>;
+      const incoming = ('state' in data ? data.state : data) as Partial<ProgressState>;
       if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) throw new Error('Invalid state');
       progress.importProgress(incoming);
     } catch { window.alert('Could not read that backup file. Please choose a valid Roadmap Tracker JSON backup.'); }
