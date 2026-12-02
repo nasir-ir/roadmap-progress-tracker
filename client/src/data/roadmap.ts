@@ -1,4 +1,12 @@
-/** Static learning-plan content. Keep IDs/order stable: progress is keyed by indexes. */
+/**
+ * Roadmap Data
+ *
+ * Contains the learning modules, project checklists and technology categories
+ * displayed throughout the application.
+ *
+ * Keep the order of modules, groups and topics stable. Progress is currently
+ * stored using their indexes, so reordering these items can affect saved progress.
+ */
 interface RoadmapModule {
   title: string;
   desc: string;
