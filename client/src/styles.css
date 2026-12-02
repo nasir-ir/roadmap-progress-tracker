@@ -1120,19 +1120,18 @@ button {
   margin-top: 5px;
 }
 .module-toggle {
-  border: 0;
-  background: transparent;
-  border-radius: 0;
-  width: 12px;
-  height: 12px;
-  flex-basis: 12px;
-  border-color: #aab6c9;
-  transform: rotate(45deg);
-  margin: -5px 4px 0 0;
-}
-.module-toggle.is-open {
-  transform: rotate(225deg);
-  margin-top: 5px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #1a2230;
+  color: #aab6c9;
+  font-size: 19px;
+  line-height: 1;
+  margin: 0 4px 0 0;
 }
 
 /* Technology logos stay aligned with their labels; the text fallback covers tools without a logo. */
