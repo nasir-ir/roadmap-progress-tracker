@@ -28,7 +28,7 @@ export function TechStack() {
   return <>
     <PageHeading kicker="TOOLS AND TECHNOLOGIES" title="Your engineering toolkit." description="The languages, frameworks and tools covered throughout the roadmap. Treat this as a reference map, not a checklist to rush through." />
     <div className="grid stack-grid">
-      {stack.map(([category, technologies], index) => <section className="card stack-card" key={category}>
+      {(stack as readonly (readonly [string, readonly string[]])[]).map(([category, technologies], index) => <section className="card stack-card" key={category}>
         <div className="project-meta"><h2 className="card-title">{category}</h2><span className="tag">{String(index + 1).padStart(2, '0')}</span></div>
         <div className="stack-items">{technologies.map((technology) => documentation[technology]
           ? <a className="stack-chip stack-link" href={documentation[technology]} target="_blank" rel="noreferrer" key={technology}>{technology}<span className="stack-external">↗</span></a>
