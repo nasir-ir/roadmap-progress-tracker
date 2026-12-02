@@ -1089,3 +1089,50 @@ button {
   font: 600 16px 'Space Grotesk';
   margin: 0;
 }
+
+
+/* Make the Topic Tracker module header fill its card and remove browser button defaults. */
+.tracker-module-head {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+}
+
+/* Draw consistent chevrons with CSS so they do not depend on text glyph rendering. */
+.chevron,
+.module-toggle {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
+  border-right: 2px solid #8d9bb2;
+  border-bottom: 2px solid #8d9bb2;
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
+}
+.chevron {
+  margin: -5px 5px 0 3px;
+}
+.chevron.is-open {
+  transform: rotate(225deg);
+  margin-top: 5px;
+}
+.module-toggle {
+  width: 12px;
+  height: 12px;
+  flex-basis: 12px;
+  border-color: #aab6c9;
+  transform: rotate(45deg);
+  margin: -5px 4px 0 0;
+}
+.module-toggle.is-open {
+  transform: rotate(225deg);
+  margin-top: 5px;
+}
+
+/* Technology logos stay aligned with their labels; the text fallback covers tools without a logo. */
+.stack-link {
+  min-height: 32px;
+}
