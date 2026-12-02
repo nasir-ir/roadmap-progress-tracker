@@ -91,7 +91,7 @@ export function useProgress() {
     return Math.round((completedInModule / moduleTopics.length) * 100);
   }, [progress.topics, topics]);
 
-  const projectFeatureCount = projects.reduce((total, project, projectIndex) => {
+  const projectFeatureCount = projects.reduce((total, _project, projectIndex) => {
     const completedFeatures = progress.features[projectIndex] ?? [];
     const completedCount = completedFeatures.filter(Boolean).length;
 
