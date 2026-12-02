@@ -1102,8 +1102,7 @@ button {
 }
 
 /* Draw consistent chevrons with CSS so they do not depend on text glyph rendering. */
-.chevron,
-.module-toggle {
+.chevron {
   width: 11px;
   height: 11px;
   flex: 0 0 11px;
@@ -1128,10 +1127,23 @@ button {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #1a2230;
-  color: #aab6c9;
-  font-size: 19px;
-  line-height: 1;
   margin: 0 4px 0 0;
+}
+
+/* Keep the Roadmap arrow separate from its button container so its rotation stays centered. */
+.module-toggle-chevron {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #aab6c9;
+  border-bottom: 2px solid #aab6c9;
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
+  margin-top: -5px;
+}
+
+.module-toggle-chevron.is-open {
+  transform: rotate(225deg);
+  margin-top: 5px;
 }
 
 /* Technology logos stay aligned with their labels; the text fallback covers tools without a logo. */
