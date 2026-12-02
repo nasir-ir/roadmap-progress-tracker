@@ -46,7 +46,7 @@ export function TopicTracker({ topics, completedTopics, totalTopics, progress, t
       return <section className="tracker-module" key={module.title}>
         <button className="tracker-module-head" onClick={() => toggle(moduleIndex)} aria-expanded={isOpen}>
           <span className="module-number">{String(moduleIndex + 1).padStart(2, '0')}</span><strong>{module.title}</strong>
-          <small>{modulePercent(moduleIndex)}% complete · {moduleTopics.length} shown</small><span className="chevron">{isOpen ? '⌃' : '⌄'}</span>
+          <small>{modulePercent(moduleIndex)}% complete · {moduleTopics.length} shown</small><span className={isOpen ? "chevron is-open" : "chevron"} aria-hidden="true" />
         </button>
         {isOpen && Object.entries(module.groups).map(([group, names], groupIndex) => {
           const groupTopics = names.map((name, topicIndex) => ({ id: moduleIndex + ':' + groupIndex + ':' + topicIndex, name })).filter((topic) => visibleIds.has(topic.id));
