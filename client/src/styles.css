@@ -1120,6 +1120,9 @@ button {
   margin-top: 5px;
 }
 .module-toggle {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
   width: 12px;
   height: 12px;
   flex-basis: 12px;
