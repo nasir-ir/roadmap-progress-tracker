@@ -30,6 +30,7 @@ export const auth = betterAuth({
   trustedOrigins: [clientUrl],
   database: drizzleAdapter(db, {
     provider: "pg",
+    usePlural: true,
     schema: {
       users,
       sessions,
