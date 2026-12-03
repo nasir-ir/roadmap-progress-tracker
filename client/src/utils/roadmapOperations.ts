@@ -12,9 +12,6 @@ import type {
   RoadmapPhase,
   RoadmapSubtask,
   RoadmapTask,
-  RoadmapStatus,
-  TaskPriority,
-  TaskStatus,
 } from '../types/roadmap';
 
 export type NewRoadmap = Pick<Roadmap, 'userId' | 'title'> &
@@ -168,6 +165,36 @@ export function updateRoadmap(
   return updateRoadmapTimestamp({
     ...roadmap,
     ...changes,
+  });
+}
+
+
+/**
+ * Adds a newly created roadmap to the user's collection.
+ */
+export function addRoadmap(
+  roadmaps: Roadmap[],
+  input: NewRoadmap,
+): Roadmap[] {
+  const newRoadmap = createRoadmap(input);
+
+  return [...roadmaps, newRoadmap];
+}
+
+/**
+ * Replaces one roadmap in a collection with its updated version.
+ */
+export function updateRoadmapInCollection(
+  roadmaps: Roadmap[],
+  roadmapId: string,
+  changes: RoadmapChanges,
+): Roadmap[] {
+  return roadmaps.map((roadmap) => {
+    if (roadmap.id !== roadmapId) {
+      return roadmap;
+    }
+
+    return updateRoadmap(roadmap, changes);
   });
 }
 
