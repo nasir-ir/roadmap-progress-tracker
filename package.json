@@ -16,5 +16,8 @@
   },
   "overrides": {
     "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "drizzle-orm": "1.0.0-rc.6"
   }
 }
