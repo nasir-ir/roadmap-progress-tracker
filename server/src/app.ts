@@ -1,4 +1,3 @@
-
 /**
  * Creates the Express application and registers its HTTP routes.
  * Keeping app configuration separate from server startup makes it easier to test.
@@ -6,6 +5,8 @@
 
 import express from "express";
 
+import { errorHandler } from "./middleware/error-handler.js";
+import { notFoundHandler } from "./middleware/not-found.js";
 import { pool } from "./db/client.js";
 
 const app = express();
@@ -38,5 +39,11 @@ app.get("/health/database", async (_request, response) => {
     });
   }
 });
+
+// Requests that do not match a route become standard 404 errors.
+app.use(notFoundHandler);
+
+// Error handling must be registered after routes and not-found middleware.
+app.use(errorHandler);
 
 export default app;
