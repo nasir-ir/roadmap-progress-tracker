@@ -376,14 +376,18 @@ export function editTask(
     const statusChanged = changes.status !== undefined &&
       changes.status !== task.status;
 
+    let completedAt = task.completedAt;
+
+    if (statusChanged) {
+      completedAt = nextStatus === 'completed'
+        ? getCurrentTimestamp()
+        : null;
+    }
+
     return {
       ...task,
       ...changes,
-      completedAt: statusChanged
-        ? nextStatus === 'completed'
-          ? getCurrentTimestamp()
-          : null
-        : task.completedAt,
+      completedAt,
     };
   });
 }
@@ -470,14 +474,18 @@ export function editSubtask(
       const statusChanged = changes.status !== undefined &&
         changes.status !== subtask.status;
 
+      let completedAt = subtask.completedAt;
+
+      if (statusChanged) {
+        completedAt = nextStatus === 'completed'
+          ? getCurrentTimestamp()
+          : null;
+      }
+
       return {
         ...subtask,
         ...changes,
-        completedAt: statusChanged
-          ? nextStatus === 'completed'
-            ? getCurrentTimestamp()
-            : null
-          : subtask.completedAt,
+        completedAt,
       };
     });
 
