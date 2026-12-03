@@ -51,7 +51,7 @@ const updatedAtColumn = () => {
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
   email: text("email").notNull(),
-  displayName: text("display_name").notNull().default(""),
+  displayName: text("display_name"),
   emailVerified: boolean("email_verified").notNull().default(false),
   image: text("image"),
   createdAt: createdAtColumn(),
