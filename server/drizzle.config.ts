@@ -1,6 +1,6 @@
 /**
  * Configures Drizzle Kit for generating and applying PostgreSQL migrations.
- * The schema file will be added in the next database step.
+ * The database schema is defined in src/db/schema.ts.
  */
 
 import "dotenv/config";
