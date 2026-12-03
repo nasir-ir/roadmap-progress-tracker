@@ -50,7 +50,6 @@ const updatedAtColumn = () => {
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
   email: text("email").notNull(),
-  passwordHash: text("password_hash").notNull(),
   displayName: text("display_name"),
   createdAt: createdAtColumn(),
   updatedAt: updatedAtColumn()
