@@ -15,19 +15,19 @@ import {
   uuid
 } from "drizzle-orm/pg-core";
 
-const roadmapStatus = pgEnum("roadmap_status", [
+export const roadmapStatus = pgEnum("roadmap_status", [
   "active",
   "archived",
   "completed"
 ]);
 
-const taskStatus = pgEnum("task_status", [
+export const taskStatus = pgEnum("task_status", [
   "not_started",
   "in_progress",
   "completed"
 ]);
 
-const taskPriority = pgEnum("task_priority", [
+export const taskPriority = pgEnum("task_priority", [
   "low",
   "medium",
   "high"
