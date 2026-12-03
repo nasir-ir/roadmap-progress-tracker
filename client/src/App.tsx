@@ -151,7 +151,7 @@ function App() {
       <div className="main-area">
         <Topbar
           currentView={currentView}
-          userName={session.data.user.name}
+          userName={session.data.user.name || session.data.user.email}
           onMenuClick={toggleSidebar}
           onExport={exportBackup}
           onImport={openImportPicker}
