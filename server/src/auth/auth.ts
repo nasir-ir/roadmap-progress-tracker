@@ -1,6 +1,6 @@
 /**
  * Configures Better Auth with the shared Drizzle database.
- * Email and password are enabled first; OAuth providers can be added when credentials are configured.
+ * Singular adapter keys map Better Auth's default model names to the existing plural PostgreSQL tables.
  */
 
 import { betterAuth } from "better-auth";
@@ -30,12 +30,11 @@ export const auth = betterAuth({
   trustedOrigins: [clientUrl],
   database: drizzleAdapter(db, {
     provider: "pg",
-    usePlural: true,
     schema: {
-      users,
-      sessions,
-      accounts,
-      verifications
+      user: users,
+      session: sessions,
+      account: accounts,
+      verification: verifications
     }
   }),
   emailAndPassword: {
