@@ -2,11 +2,12 @@
  * App
  *
  * The root component for the Roadmap Progress Tracker.
- * It owns page navigation, shared progress state, and backup import/export.
+ * It checks the Better Auth session before rendering the existing dashboard.
  */
 import { useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 
+import { AuthScreen } from './components/auth/AuthScreen';
 import { Sidebar, type View } from './components/layout/Sidebar';
 import { Topbar } from './components/layout/Topbar';
 import { Overview } from './pages/Overview';
@@ -15,6 +16,7 @@ import { Roadmap } from './pages/Roadmap';
 import { Projects } from './pages/Projects';
 import { TopicTracker } from './pages/TopicTracker';
 import { useProgress } from './hooks/useProgress';
+import { authClient } from './lib/auth-client';
 import type { ProgressState } from './utils/storage';
 
 function App() {
@@ -22,7 +24,21 @@ function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const importInput = useRef<HTMLInputElement>(null);
+  const session = authClient.useSession();
   const progress = useProgress();
+
+  if (session.isPending) {
+    return (
+      <main className="auth-loading">
+        <div className="brand-mark">R</div>
+        <p>Checking your session...</p>
+      </main>
+    );
+  }
+
+  if (!session.data) {
+    return <AuthScreen />;
+  }
 
   /**
    * Changes the visible page and closes the mobile navigation drawer.
@@ -115,6 +131,14 @@ function App() {
     setSidebarOpen((isOpen) => !isOpen);
   }
 
+  async function signOut() {
+    const result = await authClient.signOut();
+
+    if (result.error) {
+      window.alert(result.error.message || 'Could not sign out. Please try again.');
+    }
+  }
+
   return (
     <div className="app-shell">
       <Sidebar
@@ -127,9 +151,11 @@ function App() {
       <div className="main-area">
         <Topbar
           currentView={currentView}
+          userName={session.data.user.name || session.data.user.email}
           onMenuClick={toggleSidebar}
           onExport={exportBackup}
           onImport={openImportPicker}
+          onSignOut={signOut}
         />
 
         <main className="content" id="content">

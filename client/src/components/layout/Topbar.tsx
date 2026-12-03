@@ -1,16 +1,18 @@
 /**
  * Topbar
  *
- * Displays the current dashboard location and backup actions.
- * App owns the actual navigation and import/export behavior.
+ * Displays the current dashboard location, account identity, and backup actions.
+ * App owns navigation, authentication, and import/export behavior.
  */
 import type { View } from './Sidebar';
 
 interface TopbarProps {
   currentView: View;
+  userName: string;
   onMenuClick: () => void;
   onExport: () => void;
   onImport: () => void;
+  onSignOut: () => void;
 }
 
 const pageLabels: Record<View, string> = {
@@ -23,9 +25,11 @@ const pageLabels: Record<View, string> = {
 
 export function Topbar({
   currentView,
+  userName,
   onMenuClick,
   onExport,
   onImport,
+  onSignOut,
 }: TopbarProps) {
   const currentPageLabel = pageLabels[currentView];
 
@@ -57,6 +61,14 @@ export function Topbar({
 
         <button className="secondary-btn" onClick={onImport}>
           Import backup
+        </button>
+
+        <span className="account-name" title={userName}>
+          {userName}
+        </span>
+
+        <button className="secondary-btn" onClick={onSignOut}>
+          Sign out
         </button>
       </div>
     </header>

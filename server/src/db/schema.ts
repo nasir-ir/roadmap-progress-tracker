@@ -1,9 +1,10 @@
 /**
- * Defines the PostgreSQL tables for accounts and user-owned roadmaps.
- * This schema is the source of truth for database migrations and server queries.
+ * Defines the PostgreSQL tables for authentication and user-owned roadmaps.
+ * Better Auth shares the users table with roadmap ownership instead of maintaining a separate account store.
  */
 
 import {
+  boolean,
   date,
   index,
   integer,
@@ -51,10 +52,71 @@ export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
   email: text("email").notNull(),
   displayName: text("display_name"),
+  emailVerified: boolean("email_verified").notNull().default(false),
+  image: text("image"),
   createdAt: createdAtColumn(),
   updatedAt: updatedAtColumn()
 }, (table) => [
   uniqueIndex("users_email_unique").on(table.email)
+]);
+
+export const sessions = pgTable("sessions", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  expiresAt: timestamp("expires_at", {
+    withTimezone: true,
+    mode: "string"
+  }).notNull(),
+  token: text("token").notNull(),
+  createdAt: createdAtColumn(),
+  updatedAt: updatedAtColumn(),
+  ipAddress: text("ip_address"),
+  userAgent: text("user_agent"),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" })
+}, (table) => [
+  uniqueIndex("sessions_token_unique").on(table.token),
+  index("sessions_user_id_idx").on(table.userId)
+]);
+
+export const accounts = pgTable("accounts", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  accountId: text("account_id").notNull(),
+  providerId: text("provider_id").notNull(),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  accessToken: text("access_token"),
+  refreshToken: text("refresh_token"),
+  idToken: text("id_token"),
+  accessTokenExpiresAt: timestamp("access_token_expires_at", {
+    withTimezone: true,
+    mode: "string"
+  }),
+  refreshTokenExpiresAt: timestamp("refresh_token_expires_at", {
+    withTimezone: true,
+    mode: "string"
+  }),
+  scope: text("scope"),
+  password: text("password"),
+  createdAt: createdAtColumn(),
+  updatedAt: updatedAtColumn()
+}, (table) => [
+  index("accounts_user_id_idx").on(table.userId)
+]);
+
+export const verifications = pgTable("verifications", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  identifier: text("identifier").notNull(),
+  value: text("value").notNull(),
+  expiresAt: timestamp("expires_at", {
+    withTimezone: true,
+    mode: "string"
+  }).notNull(),
+  createdAt: createdAtColumn(),
+  updatedAt: updatedAtColumn()
+}, (table) => [
+  index("verifications_identifier_idx").on(table.identifier)
 ]);
 
 export const roadmaps = pgTable("roadmaps", {
