@@ -1,0 +1,26 @@
+/**
+ * Represents an expected error that the API can safely return to a client.
+ * Keeping status codes and error codes together avoids repeating response logic in routes.
+ */
+
+export class AppError extends Error {
+  public readonly statusCode: number;
+  public readonly code: string;
+  public readonly details?: unknown;
+
+  constructor(
+    message: string,
+    statusCode = 500,
+    code = "INTERNAL_SERVER_ERROR",
+    details?: unknown
+  ) {
+    super(message);
+
+    this.name = "AppError";
+    this.statusCode = statusCode;
+    this.code = code;
+    this.details = details;
+
+    Error.captureStackTrace(this, AppError);
+  }
+}
