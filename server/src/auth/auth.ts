@@ -32,10 +32,10 @@ export const auth = betterAuth({
     provider: "pg",
     usePlural: true,
     schema: {
-      user: users,
-      session: sessions,
-      account: accounts,
-      verification: verifications
+      users,
+      sessions,
+      accounts,
+      verifications
     }
   }),
   emailAndPassword: {
