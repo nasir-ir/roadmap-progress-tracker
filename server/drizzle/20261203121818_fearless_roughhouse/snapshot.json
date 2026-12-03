@@ -1,78 +1,488 @@
 {
-  "version": "8",
+  "type": "base",
+  "version": "10",
   "dialect": "postgres",
   "id": "7d318944-23cf-41a4-a25a-0073a6be2bd0",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "roadmap_status"
+      ],
+      "writes": [
+        "s|enum|public.roadmap_status",
+        "n|enum|public.roadmap_status",
+        "e|enum|public.roadmap_status",
+        "n|type|public.roadmap_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "task_priority"
+      ],
+      "writes": [
+        "s|enum|public.task_priority",
+        "n|enum|public.task_priority",
+        "e|enum|public.task_priority",
+        "n|type|public.task_priority"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "task_status"
+      ],
+      "writes": [
+        "s|enum|public.task_status",
+        "n|enum|public.task_status",
+        "e|enum|public.task_status",
+        "n|type|public.task_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "roadmap_modules"
+      ],
+      "writes": [
+        "s|tbl|public.roadmap_modules",
+        "n|tbl|public.roadmap_modules",
+        "e|tbl|public.roadmap_modules",
+        "n|rel|public.roadmap_modules",
+        "n|type|public.roadmap_modules",
+        "n|rel|public.roadmap_modules_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "roadmap_phases"
+      ],
+      "writes": [
+        "s|tbl|public.roadmap_phases",
+        "n|tbl|public.roadmap_phases",
+        "e|tbl|public.roadmap_phases",
+        "n|rel|public.roadmap_phases",
+        "n|type|public.roadmap_phases",
+        "n|rel|public.roadmap_phases_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "roadmap_subtasks"
+      ],
+      "writes": [
+        "s|tbl|public.roadmap_subtasks",
+        "n|tbl|public.roadmap_subtasks",
+        "e|tbl|public.roadmap_subtasks",
+        "n|rel|public.roadmap_subtasks",
+        "n|type|public.roadmap_subtasks",
+        "n|rel|public.roadmap_subtasks_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.task_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "roadmap_tasks"
+      ],
+      "writes": [
+        "s|tbl|public.roadmap_tasks",
+        "n|tbl|public.roadmap_tasks",
+        "e|tbl|public.roadmap_tasks",
+        "n|rel|public.roadmap_tasks",
+        "n|type|public.roadmap_tasks",
+        "n|rel|public.roadmap_tasks_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.task_status",
+        "n|enum|public.task_priority"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "roadmaps"
+      ],
+      "writes": [
+        "s|tbl|public.roadmaps",
+        "n|tbl|public.roadmaps",
+        "e|tbl|public.roadmaps",
+        "n|rel|public.roadmaps",
+        "n|type|public.roadmaps",
+        "n|rel|public.roadmaps_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.roadmap_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|tbl|public.users",
+        "n|tbl|public.users",
+        "e|tbl|public.users",
+        "n|rel|public.users",
+        "n|type|public.users",
+        "n|rel|public.users_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "roadmap_modules",
+        "roadmap_modules_phase_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.roadmap_modules_phase_id_idx",
+        "n|idx|public.roadmap_modules_phase_id_idx",
+        "e|idx|public.roadmap_modules_phase_id_idx",
+        "n|rel|public.roadmap_modules_phase_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.roadmap_modules",
+        "n|sch|public",
+        "n|col|public.roadmap_modules.phase_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "roadmap_phases",
+        "roadmap_phases_roadmap_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.roadmap_phases_roadmap_id_idx",
+        "n|idx|public.roadmap_phases_roadmap_id_idx",
+        "e|idx|public.roadmap_phases_roadmap_id_idx",
+        "n|rel|public.roadmap_phases_roadmap_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.roadmap_phases",
+        "n|sch|public",
+        "n|col|public.roadmap_phases.roadmap_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "roadmap_subtasks",
+        "roadmap_subtasks_task_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.roadmap_subtasks_task_id_idx",
+        "n|idx|public.roadmap_subtasks_task_id_idx",
+        "e|idx|public.roadmap_subtasks_task_id_idx",
+        "n|rel|public.roadmap_subtasks_task_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.roadmap_subtasks",
+        "n|sch|public",
+        "n|col|public.roadmap_subtasks.task_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "roadmap_tasks",
+        "roadmap_tasks_module_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.roadmap_tasks_module_id_idx",
+        "n|idx|public.roadmap_tasks_module_id_idx",
+        "e|idx|public.roadmap_tasks_module_id_idx",
+        "n|rel|public.roadmap_tasks_module_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.roadmap_tasks",
+        "n|sch|public",
+        "n|col|public.roadmap_tasks.module_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "roadmaps",
+        "roadmaps_user_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.roadmaps_user_id_idx",
+        "n|idx|public.roadmaps_user_id_idx",
+        "e|idx|public.roadmaps_user_id_idx",
+        "n|rel|public.roadmaps_user_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.roadmaps",
+        "n|sch|public",
+        "n|col|public.roadmaps.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "users",
+        "users_email_unique"
+      ],
+      "writes": [
+        "s|idx|public.users_email_unique",
+        "n|idx|public.users_email_unique",
+        "e|idx|public.users_email_unique",
+        "n|rel|public.users_email_unique"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.users.email"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "roadmap_modules"
+      ],
+      "writes": [
+        "s|fk|public.roadmap_modules.roadmap_modules_phase_id_roadmap_phases_id_fkey",
+        "n|fk|public.roadmap_modules.roadmap_modules_phase_id_roadmap_phases_id_fkey",
+        "e|fk|public.roadmap_modules.roadmap_modules_phase_id_roadmap_phases_id_fkey",
+        "n|con|public.roadmap_modules.roadmap_modules_phase_id_roadmap_phases_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.roadmap_modules",
+        "n|sch|public",
+        "n|tbl|public.roadmap_phases",
+        "n|sch|public",
+        "n|col|public.roadmap_modules.phase_id",
+        "n|col|public.roadmap_phases.id",
+        "e|uniqueness|public.roadmap_phases.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "roadmap_phases"
+      ],
+      "writes": [
+        "s|fk|public.roadmap_phases.roadmap_phases_roadmap_id_roadmaps_id_fkey",
+        "n|fk|public.roadmap_phases.roadmap_phases_roadmap_id_roadmaps_id_fkey",
+        "e|fk|public.roadmap_phases.roadmap_phases_roadmap_id_roadmaps_id_fkey",
+        "n|con|public.roadmap_phases.roadmap_phases_roadmap_id_roadmaps_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.roadmap_phases",
+        "n|sch|public",
+        "n|tbl|public.roadmaps",
+        "n|sch|public",
+        "n|col|public.roadmap_phases.roadmap_id",
+        "n|col|public.roadmaps.id",
+        "e|uniqueness|public.roadmaps.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "roadmap_subtasks"
+      ],
+      "writes": [
+        "s|fk|public.roadmap_subtasks.roadmap_subtasks_task_id_roadmap_tasks_id_fkey",
+        "n|fk|public.roadmap_subtasks.roadmap_subtasks_task_id_roadmap_tasks_id_fkey",
+        "e|fk|public.roadmap_subtasks.roadmap_subtasks_task_id_roadmap_tasks_id_fkey",
+        "n|con|public.roadmap_subtasks.roadmap_subtasks_task_id_roadmap_tasks_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.roadmap_subtasks",
+        "n|sch|public",
+        "n|tbl|public.roadmap_tasks",
+        "n|sch|public",
+        "n|col|public.roadmap_subtasks.task_id",
+        "n|col|public.roadmap_tasks.id",
+        "e|uniqueness|public.roadmap_tasks.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "roadmap_tasks"
+      ],
+      "writes": [
+        "s|fk|public.roadmap_tasks.roadmap_tasks_module_id_roadmap_modules_id_fkey",
+        "n|fk|public.roadmap_tasks.roadmap_tasks_module_id_roadmap_modules_id_fkey",
+        "e|fk|public.roadmap_tasks.roadmap_tasks_module_id_roadmap_modules_id_fkey",
+        "n|con|public.roadmap_tasks.roadmap_tasks_module_id_roadmap_modules_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.roadmap_tasks",
+        "n|sch|public",
+        "n|tbl|public.roadmap_modules",
+        "n|sch|public",
+        "n|col|public.roadmap_tasks.module_id",
+        "n|col|public.roadmap_modules.id",
+        "e|uniqueness|public.roadmap_modules.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "roadmaps"
+      ],
+      "writes": [
+        "s|fk|public.roadmaps.roadmaps_user_id_users_id_fkey",
+        "n|fk|public.roadmaps.roadmaps_user_id_users_id_fkey",
+        "e|fk|public.roadmaps.roadmaps_user_id_users_id_fkey",
+        "n|con|public.roadmaps.roadmaps_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.roadmaps",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.roadmaps.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    }
+  ],
   "ddl": [
     {
+      "schema": "public",
+      "name": "roadmap_modules",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "roadmap_phases",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "roadmap_subtasks",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "roadmap_tasks",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "roadmaps",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "roadmap_status",
       "values": [
         "active",
         "archived",
         "completed"
       ],
-      "name": "roadmap_status",
-      "entityType": "enums",
-      "schema": "public"
+      "entityType": "enums"
     },
     {
+      "schema": "public",
+      "name": "task_priority",
       "values": [
         "low",
         "medium",
         "high"
       ],
-      "name": "task_priority",
-      "entityType": "enums",
-      "schema": "public"
+      "entityType": "enums"
     },
     {
+      "schema": "public",
+      "name": "task_status",
       "values": [
         "not_started",
         "in_progress",
         "completed"
       ],
-      "name": "task_status",
-      "entityType": "enums",
-      "schema": "public"
+      "entityType": "enums"
     },
     {
-      "isRlsEnabled": false,
-      "name": "roadmap_modules",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "roadmap_phases",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "roadmap_subtasks",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "roadmap_tasks",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "roadmaps",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "users",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
+      "schema": "public",
+      "table": "roadmap_modules",
+      "name": "id",
       "type": "uuid",
       "typeSchema": null,
       "notNull": true,
@@ -80,12 +490,12 @@
       "default": "gen_random_uuid()",
       "generated": null,
       "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_modules"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_modules",
+      "name": "phase_id",
       "type": "uuid",
       "typeSchema": null,
       "notNull": true,
@@ -93,12 +503,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "phase_id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_modules"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_modules",
+      "name": "title",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -106,12 +516,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "title",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_modules"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_modules",
+      "name": "description",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -119,12 +529,12 @@
       "default": "''",
       "generated": null,
       "identity": null,
-      "name": "description",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_modules"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_modules",
+      "name": "position",
       "type": "integer",
       "typeSchema": null,
       "notNull": true,
@@ -132,12 +542,12 @@
       "default": "0",
       "generated": null,
       "identity": null,
-      "name": "position",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_modules"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_modules",
+      "name": "completion_criteria",
       "type": "text",
       "typeSchema": null,
       "notNull": false,
@@ -145,12 +555,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "completion_criteria",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_modules"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_phases",
+      "name": "id",
       "type": "uuid",
       "typeSchema": null,
       "notNull": true,
@@ -158,12 +568,12 @@
       "default": "gen_random_uuid()",
       "generated": null,
       "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_phases"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_phases",
+      "name": "roadmap_id",
       "type": "uuid",
       "typeSchema": null,
       "notNull": true,
@@ -171,12 +581,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "roadmap_id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_phases"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_phases",
+      "name": "title",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -184,12 +594,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "title",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_phases"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_phases",
+      "name": "description",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -197,12 +607,12 @@
       "default": "''",
       "generated": null,
       "identity": null,
-      "name": "description",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_phases"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_phases",
+      "name": "position",
       "type": "integer",
       "typeSchema": null,
       "notNull": true,
@@ -210,12 +620,12 @@
       "default": "0",
       "generated": null,
       "identity": null,
-      "name": "position",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_phases"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_subtasks",
+      "name": "id",
       "type": "uuid",
       "typeSchema": null,
       "notNull": true,
@@ -223,12 +633,12 @@
       "default": "gen_random_uuid()",
       "generated": null,
       "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_subtasks"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_subtasks",
+      "name": "task_id",
       "type": "uuid",
       "typeSchema": null,
       "notNull": true,
@@ -236,12 +646,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "task_id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_subtasks"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_subtasks",
+      "name": "title",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -249,12 +659,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "title",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_subtasks"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_subtasks",
+      "name": "position",
       "type": "integer",
       "typeSchema": null,
       "notNull": true,
@@ -262,12 +672,12 @@
       "default": "0",
       "generated": null,
       "identity": null,
-      "name": "position",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_subtasks"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_subtasks",
+      "name": "status",
       "type": "task_status",
       "typeSchema": "public",
       "notNull": true,
@@ -275,12 +685,12 @@
       "default": "'not_started'",
       "generated": null,
       "identity": null,
-      "name": "status",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_subtasks"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_subtasks",
+      "name": "completed_at",
       "type": "timestamp with time zone",
       "typeSchema": null,
       "notNull": false,
@@ -288,12 +698,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "completed_at",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_subtasks"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_tasks",
+      "name": "id",
       "type": "uuid",
       "typeSchema": null,
       "notNull": true,
@@ -301,12 +711,12 @@
       "default": "gen_random_uuid()",
       "generated": null,
       "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_tasks"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_tasks",
+      "name": "module_id",
       "type": "uuid",
       "typeSchema": null,
       "notNull": true,
@@ -314,12 +724,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "module_id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_tasks"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_tasks",
+      "name": "title",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -327,12 +737,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "title",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_tasks"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_tasks",
+      "name": "description",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -340,12 +750,12 @@
       "default": "''",
       "generated": null,
       "identity": null,
-      "name": "description",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_tasks"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_tasks",
+      "name": "status",
       "type": "task_status",
       "typeSchema": "public",
       "notNull": true,
@@ -353,12 +763,12 @@
       "default": "'not_started'",
       "generated": null,
       "identity": null,
-      "name": "status",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_tasks"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_tasks",
+      "name": "priority",
       "type": "task_priority",
       "typeSchema": "public",
       "notNull": true,
@@ -366,12 +776,12 @@
       "default": "'medium'",
       "generated": null,
       "identity": null,
-      "name": "priority",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_tasks"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_tasks",
+      "name": "position",
       "type": "integer",
       "typeSchema": null,
       "notNull": true,
@@ -379,12 +789,12 @@
       "default": "0",
       "generated": null,
       "identity": null,
-      "name": "position",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_tasks"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_tasks",
+      "name": "due_date",
       "type": "date",
       "typeSchema": null,
       "notNull": false,
@@ -392,12 +802,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "due_date",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_tasks"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmap_tasks",
+      "name": "completed_at",
       "type": "timestamp with time zone",
       "typeSchema": null,
       "notNull": false,
@@ -405,12 +815,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "completed_at",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmap_tasks"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmaps",
+      "name": "id",
       "type": "uuid",
       "typeSchema": null,
       "notNull": true,
@@ -418,12 +828,12 @@
       "default": "gen_random_uuid()",
       "generated": null,
       "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmaps"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmaps",
+      "name": "user_id",
       "type": "uuid",
       "typeSchema": null,
       "notNull": true,
@@ -431,12 +841,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "user_id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmaps"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmaps",
+      "name": "title",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -444,12 +854,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "title",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmaps"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmaps",
+      "name": "description",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -457,12 +867,12 @@
       "default": "''",
       "generated": null,
       "identity": null,
-      "name": "description",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmaps"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmaps",
+      "name": "category",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -470,12 +880,12 @@
       "default": "'General'",
       "generated": null,
       "identity": null,
-      "name": "category",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmaps"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmaps",
+      "name": "status",
       "type": "roadmap_status",
       "typeSchema": "public",
       "notNull": true,
@@ -483,25 +893,12 @@
       "default": "'active'",
       "generated": null,
       "identity": null,
-      "name": "status",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmaps"
+      "entityType": "columns"
     },
     {
-      "type": "date",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
+      "schema": "public",
+      "table": "roadmaps",
       "name": "start_date",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmaps"
-    },
-    {
       "type": "date",
       "typeSchema": null,
       "notNull": false,
@@ -509,25 +906,25 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "roadmaps",
       "name": "target_date",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmaps"
-    },
-    {
-      "type": "timestamp with time zone",
+      "type": "date",
       "typeSchema": null,
-      "notNull": true,
+      "notNull": false,
       "dimensions": 0,
-      "default": "now()",
+      "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "roadmaps",
       "name": "created_at",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmaps"
-    },
-    {
       "type": "timestamp with time zone",
       "typeSchema": null,
       "notNull": true,
@@ -535,12 +932,25 @@
       "default": "now()",
       "generated": null,
       "identity": null,
-      "name": "updated_at",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "roadmaps"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "roadmaps",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "id",
       "type": "uuid",
       "typeSchema": null,
       "notNull": true,
@@ -548,12 +958,12 @@
       "default": "gen_random_uuid()",
       "generated": null,
       "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "users"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "users",
+      "name": "email",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -561,12 +971,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "email",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "users"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "users",
+      "name": "display_name",
       "type": "text",
       "typeSchema": null,
       "notNull": false,
@@ -574,25 +984,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "display_name",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "users"
+      "entityType": "columns"
     },
     {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
+      "schema": "public",
+      "table": "users",
       "name": "created_at",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "users"
-    },
-    {
       "type": "timestamp with time zone",
       "typeSchema": null,
       "notNull": true,
@@ -600,12 +997,25 @@
       "default": "now()",
       "generated": null,
       "identity": null,
-      "name": "updated_at",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "users"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "users",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "roadmap_modules",
+      "name": "roadmap_modules_phase_id_idx",
       "nameExplicit": true,
       "columns": [
         {
@@ -620,13 +1030,12 @@
       "where": null,
       "with": "",
       "method": "btree",
-      "concurrently": false,
-      "name": "roadmap_modules_phase_id_idx",
-      "entityType": "indexes",
-      "schema": "public",
-      "table": "roadmap_modules"
+      "entityType": "indexes"
     },
     {
+      "schema": "public",
+      "table": "roadmap_phases",
+      "name": "roadmap_phases_roadmap_id_idx",
       "nameExplicit": true,
       "columns": [
         {
@@ -641,13 +1050,12 @@
       "where": null,
       "with": "",
       "method": "btree",
-      "concurrently": false,
-      "name": "roadmap_phases_roadmap_id_idx",
-      "entityType": "indexes",
-      "schema": "public",
-      "table": "roadmap_phases"
+      "entityType": "indexes"
     },
     {
+      "schema": "public",
+      "table": "roadmap_subtasks",
+      "name": "roadmap_subtasks_task_id_idx",
       "nameExplicit": true,
       "columns": [
         {
@@ -662,13 +1070,12 @@
       "where": null,
       "with": "",
       "method": "btree",
-      "concurrently": false,
-      "name": "roadmap_subtasks_task_id_idx",
-      "entityType": "indexes",
-      "schema": "public",
-      "table": "roadmap_subtasks"
+      "entityType": "indexes"
     },
     {
+      "schema": "public",
+      "table": "roadmap_tasks",
+      "name": "roadmap_tasks_module_id_idx",
       "nameExplicit": true,
       "columns": [
         {
@@ -683,13 +1090,12 @@
       "where": null,
       "with": "",
       "method": "btree",
-      "concurrently": false,
-      "name": "roadmap_tasks_module_id_idx",
-      "entityType": "indexes",
-      "schema": "public",
-      "table": "roadmap_tasks"
+      "entityType": "indexes"
     },
     {
+      "schema": "public",
+      "table": "roadmaps",
+      "name": "roadmaps_user_id_idx",
       "nameExplicit": true,
       "columns": [
         {
@@ -704,13 +1110,12 @@
       "where": null,
       "with": "",
       "method": "btree",
-      "concurrently": false,
-      "name": "roadmaps_user_id_idx",
-      "entityType": "indexes",
-      "schema": "public",
-      "table": "roadmaps"
+      "entityType": "indexes"
     },
     {
+      "schema": "public",
+      "table": "users",
+      "name": "users_email_unique",
       "nameExplicit": true,
       "columns": [
         {
@@ -725,13 +1130,12 @@
       "where": null,
       "with": "",
       "method": "btree",
-      "concurrently": false,
-      "name": "users_email_unique",
-      "entityType": "indexes",
-      "schema": "public",
-      "table": "users"
+      "entityType": "indexes"
     },
     {
+      "schema": "public",
+      "table": "roadmap_modules",
+      "name": "roadmap_modules_phase_id_roadmap_phases_id_fkey",
       "nameExplicit": false,
       "columns": [
         "phase_id"
@@ -743,12 +1147,12 @@
       ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
-      "name": "roadmap_modules_phase_id_roadmap_phases_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "roadmap_modules"
+      "entityType": "fks"
     },
     {
+      "schema": "public",
+      "table": "roadmap_phases",
+      "name": "roadmap_phases_roadmap_id_roadmaps_id_fkey",
       "nameExplicit": false,
       "columns": [
         "roadmap_id"
@@ -760,12 +1164,12 @@
       ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
-      "name": "roadmap_phases_roadmap_id_roadmaps_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "roadmap_phases"
+      "entityType": "fks"
     },
     {
+      "schema": "public",
+      "table": "roadmap_subtasks",
+      "name": "roadmap_subtasks_task_id_roadmap_tasks_id_fkey",
       "nameExplicit": false,
       "columns": [
         "task_id"
@@ -777,12 +1181,12 @@
       ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
-      "name": "roadmap_subtasks_task_id_roadmap_tasks_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "roadmap_subtasks"
+      "entityType": "fks"
     },
     {
+      "schema": "public",
+      "table": "roadmap_tasks",
+      "name": "roadmap_tasks_module_id_roadmap_modules_id_fkey",
       "nameExplicit": false,
       "columns": [
         "module_id"
@@ -794,12 +1198,12 @@
       ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
-      "name": "roadmap_tasks_module_id_roadmap_modules_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "roadmap_tasks"
+      "entityType": "fks"
     },
     {
+      "schema": "public",
+      "table": "roadmaps",
+      "name": "roadmaps_user_id_users_id_fkey",
       "nameExplicit": false,
       "columns": [
         "user_id"
@@ -811,71 +1215,67 @@
       ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
-      "name": "roadmaps_user_id_users_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "roadmaps"
+      "entityType": "fks"
     },
     {
-      "columns": [
-        "id"
-      ],
-      "nameExplicit": false,
-      "name": "roadmap_modules_pkey",
       "schema": "public",
       "table": "roadmap_modules",
-      "entityType": "pks"
-    },
-    {
+      "name": "roadmap_modules_pkey",
       "columns": [
         "id"
       ],
       "nameExplicit": false,
-      "name": "roadmap_phases_pkey",
+      "entityType": "pks"
+    },
+    {
       "schema": "public",
       "table": "roadmap_phases",
-      "entityType": "pks"
-    },
-    {
+      "name": "roadmap_phases_pkey",
       "columns": [
         "id"
       ],
       "nameExplicit": false,
-      "name": "roadmap_subtasks_pkey",
+      "entityType": "pks"
+    },
+    {
       "schema": "public",
       "table": "roadmap_subtasks",
-      "entityType": "pks"
-    },
-    {
+      "name": "roadmap_subtasks_pkey",
       "columns": [
         "id"
       ],
       "nameExplicit": false,
-      "name": "roadmap_tasks_pkey",
+      "entityType": "pks"
+    },
+    {
       "schema": "public",
       "table": "roadmap_tasks",
-      "entityType": "pks"
-    },
-    {
+      "name": "roadmap_tasks_pkey",
       "columns": [
         "id"
       ],
       "nameExplicit": false,
-      "name": "roadmaps_pkey",
+      "entityType": "pks"
+    },
+    {
       "schema": "public",
       "table": "roadmaps",
-      "entityType": "pks"
-    },
-    {
+      "name": "roadmaps_pkey",
       "columns": [
         "id"
       ],
       "nameExplicit": false,
-      "name": "users_pkey",
+      "entityType": "pks"
+    },
+    {
       "schema": "public",
       "table": "users",
+      "name": "users_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
       "entityType": "pks"
     }
-  ],
-  "renames": []
+  ]
 }
