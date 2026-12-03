@@ -1,10 +1,12 @@
 /**
  * App
- * Owns top-level navigation, shared progress state, and backup import/export.
- * It connects the page components while keeping each page's UI in its own file.
+ *
+ * The root component for the Roadmap Progress Tracker.
+ * It owns page navigation, shared progress state, and backup import/export.
  */
 import { useRef, useState } from 'react';
-import type { ProgressState } from './utils/storage';
+import type { ChangeEvent } from 'react';
+
 import { Sidebar, type View } from './components/layout/Sidebar';
 import { Topbar } from './components/layout/Topbar';
 import { Overview } from './pages/Overview';
@@ -13,61 +15,182 @@ import { Roadmap } from './pages/Roadmap';
 import { Projects } from './pages/Projects';
 import { TopicTracker } from './pages/TopicTracker';
 import { useProgress } from './hooks/useProgress';
+import type { ProgressState } from './utils/storage';
 
 function App() {
   const [currentView, setCurrentView] = useState<View>('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const importInput = useRef<HTMLInputElement>(null);
   const progress = useProgress();
 
-  // Navigation closes the mobile drawer so the selected page is immediately visible.
-  const navigate = (view: View) => {
+  /**
+   * Changes the visible page and closes the mobile navigation drawer.
+   */
+  function navigateTo(view: View) {
     setCurrentView(view);
     setSidebarOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
-  // Backups remain portable JSON so progress can be moved between browsers manually.
-  const exportBackup = () => {
-    const backup = { app: 'Project NOVA Tracker', version: 1, exportedAt: new Date().toISOString(), state: progress.progress };
-    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.download = 'project-nova-backup.json';
-    anchor.click();
-    URL.revokeObjectURL(url);
-  };
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  }
 
-  const importBackup = async (file?: File) => {
-    if (!file) return;
-    try {
-      const data: unknown = JSON.parse(await file.text());
-      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid backup');
-      const incoming = ('state' in data ? data.state : data) as Partial<ProgressState>;
-      if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) throw new Error('Invalid state');
-      progress.importProgress(incoming);
-    } catch {
-      window.alert('Could not read that backup file. Please choose a valid Roadmap Tracker JSON backup.');
+  /**
+   * Creates a JSON file containing the user's current progress.
+   */
+  function exportBackup() {
+    const backup = {
+      app: 'Roadmap Progress Tracker',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      state: progress.progress,
+    };
+
+    const backupJson = JSON.stringify(backup, null, 2);
+    const backupBlob = new Blob([backupJson], {
+      type: 'application/json',
+    });
+
+    const downloadUrl = URL.createObjectURL(backupBlob);
+    const downloadLink = document.createElement('a');
+
+    downloadLink.href = downloadUrl;
+    downloadLink.download = 'roadmap-progress-backup.json';
+    downloadLink.click();
+
+    URL.revokeObjectURL(downloadUrl);
+  }
+
+  /**
+   * Reads a backup file and passes its progress data to the progress hook.
+   */
+  async function importBackup(file?: File) {
+    if (!file) {
+      return;
     }
-  };
 
+    try {
+      const fileContents = await file.text();
+      const parsedData: unknown = JSON.parse(fileContents);
 
-  return <div className="app-shell">
-    <Sidebar currentView={currentView} progress={progress.totalPercent} isOpen={sidebarOpen} onNavigate={navigate} />
-    <div className="main-area">
-      <Topbar currentView={currentView} onMenuClick={() => setSidebarOpen((open) => !open)} onExport={exportBackup} onImport={() => importInput.current?.click()} />
-      <main className="content" id="content">
-        {currentView === 'overview' && <Overview {...progress} onNavigate={navigate} />}
-        {currentView === 'stack' && <TechStack />}
-        {currentView === 'roadmap' && <Roadmap modulePercent={progress.modulePercent} onOpenTracker={() => navigate('tracker')} />}
-        {currentView === 'projects' && <Projects features={progress.progress.features} toggleFeature={progress.toggleFeature} />}
-        {currentView === 'tracker' && <TopicTracker topics={progress.topics} completedTopics={progress.completedTopics} totalTopics={progress.totalTopics} progress={progress.progress} toggleTopic={progress.toggleTopic} modulePercent={progress.modulePercent} />}
-      </main>
-      <footer className="footer">Your learning progress stays in your browser until account sync is implemented.<span>BUILT TO KEEP YOU MOVING</span></footer>
+      if (!isObjectRecord(parsedData)) {
+        throw new Error('Backup file must contain a JSON object.');
+      }
+
+      // New backups wrap progress in a "state" property.
+      // The fallback also accepts older backups containing progress directly.
+      const importedProgress = 'state' in parsedData
+        ? parsedData.state
+        : parsedData;
+
+      if (!isObjectRecord(importedProgress)) {
+        throw new Error('Backup progress is not valid.');
+      }
+
+      progress.importProgress(importedProgress as Partial<ProgressState>);
+    } catch {
+      window.alert(
+        'Could not read that backup file. Please choose a valid Roadmap Progress Tracker JSON backup.',
+      );
+    }
+  }
+
+  /**
+   * Handles the file input change and clears it so the same file can be selected again.
+   */
+  function handleBackupFileChange(event: ChangeEvent<HTMLInputElement>) {
+    const selectedFile = event.target.files?.[0];
+
+    void importBackup(selectedFile);
+    event.target.value = '';
+  }
+
+  function openImportPicker() {
+    importInput.current?.click();
+  }
+
+  function toggleSidebar() {
+    setSidebarOpen((isOpen) => !isOpen);
+  }
+
+  return (
+    <div className="app-shell">
+      <Sidebar
+        currentView={currentView}
+        progress={progress.totalPercent}
+        isOpen={sidebarOpen}
+        onNavigate={navigateTo}
+      />
+
+      <div className="main-area">
+        <Topbar
+          currentView={currentView}
+          onMenuClick={toggleSidebar}
+          onExport={exportBackup}
+          onImport={openImportPicker}
+        />
+
+        <main className="content" id="content">
+          {currentView === 'overview' && (
+            <Overview
+              {...progress}
+              onNavigate={navigateTo}
+            />
+          )}
+
+          {currentView === 'stack' && <TechStack />}
+
+          {currentView === 'roadmap' && (
+            <Roadmap
+              modulePercent={progress.modulePercent}
+              onOpenTracker={() => navigateTo('tracker')}
+            />
+          )}
+
+          {currentView === 'projects' && (
+            <Projects
+              features={progress.progress.features}
+              toggleFeature={progress.toggleFeature}
+            />
+          )}
+
+          {currentView === 'tracker' && (
+            <TopicTracker
+              topics={progress.topics}
+              completedTopics={progress.completedTopics}
+              totalTopics={progress.totalTopics}
+              progress={progress.progress}
+              toggleTopic={progress.toggleTopic}
+              modulePercent={progress.modulePercent}
+            />
+          )}
+        </main>
+
+        <footer className="footer">
+          Your learning progress stays in your browser until account sync is implemented.
+          <span>BUILT TO KEEP YOU MOVING</span>
+        </footer>
+      </div>
+
+      <input
+        ref={importInput}
+        type="file"
+        accept="application/json,.json"
+        hidden
+        onChange={handleBackupFileChange}
+      />
     </div>
-    <input ref={importInput} type="file" accept="application/json,.json" hidden onChange={(event) => { void importBackup(event.target.files?.[0]); event.target.value = ''; }} />
-  </div>;
+  );
+}
+
+/**
+ * Checks whether an unknown JSON value is a plain object-like record.
+ * This prevents arrays and null from being treated as backup objects.
+ */
+function isObjectRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 export default App;
