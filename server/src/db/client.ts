@@ -21,4 +21,4 @@ export const pool = new Pool({
   connectionTimeoutMillis: 5_000
 });
 
-export const db = drizzle(pool);
+export const db = drizzle({ client: pool });
