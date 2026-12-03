@@ -1,15 +1,20 @@
 /**
  * Creates the Express application and registers its middleware and route groups.
- * Keeping application setup separate from endpoint definitions makes the API easier to extend and test.
+ * Better Auth handles its own request body before Express's JSON parser consumes the stream.
  */
 
 import express from "express";
+import { toNodeHandler } from "better-auth/node";
 
+import { auth } from "./auth/auth.js";
 import { errorHandler } from "./middleware/error-handler.js";
 import { notFoundHandler } from "./middleware/not-found.js";
 import healthRouter from "./routes/health.routes.js";
 
 const app = express();
+
+// Better Auth must receive the raw request before body-parsing middleware runs.
+app.all("/api/auth/*splat", toNodeHandler(auth));
 
 app.use(express.json());
 
