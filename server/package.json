@@ -1,0 +1,20 @@
+{
+  "name": "@roadmap-progress-tracker/server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc --project tsconfig.json",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.13.4",
+    "tsx": "^4.19.2",
+    "typescript": "~5.7.2"
+  }
+}
