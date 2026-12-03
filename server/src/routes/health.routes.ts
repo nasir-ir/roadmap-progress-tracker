@@ -1,39 +1,18 @@
 /**
  * Defines API and database health-check endpoints.
- * Keeping health routes separate prevents app.ts from accumulating endpoint logic.
+ * Routes connect URLs to controllers while keeping HTTP handling out of this file.
  */
 
 import { Router } from "express";
 
-import { pool } from "../db/client.js";
+import {
+  getApiHealth,
+  getDatabaseHealth
+} from "../controllers/health.controller.js";
 
 const healthRouter = Router();
 
-// Confirms that the API server is running.
-healthRouter.get("/", (_request, response) => {
-  response.status(200).json({
-    status: "ok",
-    service: "roadmap-progress-tracker-api"
-  });
-});
-
-// Checks whether the API can communicate with PostgreSQL.
-healthRouter.get("/database", async (_request, response) => {
-  try {
-    await pool.query("SELECT 1");
-
-    response.status(200).json({
-      status: "ok",
-      database: "connected"
-    });
-  } catch (error) {
-    console.error("Database connection check failed:", error);
-
-    response.status(503).json({
-      status: "error",
-      database: "disconnected"
-    });
-  }
-});
+healthRouter.get("/", getApiHealth);
+healthRouter.get("/database", getDatabaseHealth);
 
 export default healthRouter;
