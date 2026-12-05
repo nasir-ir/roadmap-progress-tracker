@@ -1,0 +1,175 @@
+/**
+ * Styles for the cloud roadmap library.
+ * These rules extend the existing dashboard theme without changing legacy page styling.
+ */
+
+.roadmap-create-card {
+  margin-bottom: 28px;
+}
+
+.roadmap-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.roadmap-create-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+  max-width: 720px;
+}
+
+.roadmap-create-form textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: 12px 13px;
+  resize: vertical;
+  border: 1px solid #30394a;
+  border-radius: 9px;
+  outline: none;
+  background: #151b25;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+
+.roadmap-create-form textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #8b9cff1a;
+}
+
+.roadmap-create-form .primary-btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.roadmap-list-heading {
+  margin: 0 0 14px;
+}
+
+.section-title {
+  margin: 0;
+  font: 600 17px 'Space Grotesk';
+}
+
+.roadmap-library-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.roadmap-library-card {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.roadmap-card-topline,
+.roadmap-card-counts,
+.roadmap-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.roadmap-status {
+  color: #9eabd0;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.roadmap-status.status-completed {
+  color: var(--green);
+}
+
+.roadmap-status.status-archived {
+  color: var(--yellow);
+}
+
+.roadmap-library-card h3 {
+  margin: 0;
+  font: 600 17px 'Space Grotesk';
+}
+
+.roadmap-card-description {
+  min-height: 34px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.roadmap-card-counts {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  color: #aeb8c9;
+  font-size: 10px;
+}
+
+.roadmap-card-progress {
+  display: grid;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.roadmap-card-progress .progress-meta {
+  margin: 0;
+}
+
+.roadmap-card-progress .progress-meta strong {
+  color: #c6ceff;
+}
+
+.roadmap-card-progress small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.roadmap-card-actions {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: #778398;
+  font-size: 10px;
+}
+
+.danger-btn {
+  color: #f0a4aa;
+  border-color: #68404a;
+}
+
+.danger-btn:hover {
+  background: #321e27;
+}
+
+.roadmap-message {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.roadmap-message p {
+  margin: 7px 0 0;
+}
+
+.roadmap-message-error strong {
+  color: #f0a4aa;
+}
+
+.roadmap-empty-state p {
+  margin: 0;
+  font-size: 11px;
+}
+
+@media (max-width: 680px) {
+  .roadmap-library-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .roadmap-card-counts {
+    gap: 8px;
+  }
+}
