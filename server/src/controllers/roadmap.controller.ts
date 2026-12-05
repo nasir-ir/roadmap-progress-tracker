@@ -3,7 +3,9 @@
  * Controllers validate ownership context and delegate all persistence work to the roadmap service.
  */
 
-import type { RequestHandler } from "express";
+import type { Request, RequestHandler } from "express";
+
+import { AppError } from "../errors/app-error.js";
 
 import {
   createUserRoadmap,
@@ -23,6 +25,16 @@ function getAuthenticatedUserId(response: Parameters<RequestHandler>[1]): string
   return response.locals.userId as string;
 }
 
+function getRoadmapId(request: Request): string {
+  const roadmapId = request.params.roadmapId;
+
+  if (typeof roadmapId !== "string") {
+    throw new AppError("A valid roadmap ID is required.", 400, "INVALID_ROADMAP_ID");
+  }
+
+  return roadmapId;
+}
+
 export const listRoadmaps: RequestHandler = async (_request, response) => {
   const roadmaps = await listUserRoadmaps(getAuthenticatedUserId(response));
 
@@ -34,7 +46,7 @@ export const listRoadmaps: RequestHandler = async (_request, response) => {
 
 export const getRoadmap: RequestHandler = async (request, response) => {
   const roadmap = await getUserRoadmap(
-    request.params.roadmapId,
+    getRoadmapId(request),
     getAuthenticatedUserId(response)
   );
 
@@ -57,7 +69,7 @@ export const createRoadmap: RequestHandler = async (request, response) => {
 export const replaceRoadmap: RequestHandler = async (request, response) => {
   const input = updateRoadmapSchema.parse(request.body);
   const roadmap = await replaceUserRoadmap(
-    request.params.roadmapId,
+    getRoadmapId(request),
     input,
     getAuthenticatedUserId(response)
   );
@@ -71,7 +83,7 @@ export const replaceRoadmap: RequestHandler = async (request, response) => {
 export const updateRoadmapDetails: RequestHandler = async (request, response) => {
   const changes = updateRoadmapDetailsSchema.parse(request.body);
   const roadmap = await updateUserRoadmapDetails(
-    request.params.roadmapId,
+    getRoadmapId(request),
     changes,
     getAuthenticatedUserId(response)
   );
@@ -84,7 +96,7 @@ export const updateRoadmapDetails: RequestHandler = async (request, response) =>
 
 export const deleteRoadmap: RequestHandler = async (request, response) => {
   await deleteUserRoadmap(
-    request.params.roadmapId,
+    getRoadmapId(request),
     getAuthenticatedUserId(response)
   );
 
