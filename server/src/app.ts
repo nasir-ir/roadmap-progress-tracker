@@ -10,6 +10,7 @@ import { auth } from "./auth/auth.js";
 import { errorHandler } from "./middleware/error-handler.js";
 import { notFoundHandler } from "./middleware/not-found.js";
 import healthRouter from "./routes/health.routes.js";
+import roadmapRouter from "./routes/roadmap.routes.js";
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.use(express.json());
 
 // Each route group is mounted under its own URL prefix.
 app.use("/health", healthRouter);
+app.use("/api/roadmaps", roadmapRouter);
 
 // Requests that do not match a route become standard 404 errors.
 app.use(notFoundHandler);
