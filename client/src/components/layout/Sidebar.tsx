@@ -1,10 +1,10 @@
 /**
  * Sidebar
  *
- * Renders the main dashboard navigation and the local-save indicator.
+ * Renders dashboard navigation and the local-save indicator for the legacy tracker.
  * It receives the active page and navigation callback from App.
  */
-export type View = 'overview' | 'stack' | 'roadmap' | 'projects' | 'tracker';
+export type View = 'overview' | 'stack' | 'roadmap' | 'my-roadmaps' | 'projects' | 'tracker';
 
 interface SidebarProps {
   currentView: View;
@@ -24,6 +24,7 @@ const navigationItems: NavigationItem[] = [
   { id: 'overview', label: 'Overview', icon: '◫' },
   { id: 'stack', label: 'Tech Stack', icon: '⌘' },
   { id: 'roadmap', label: 'Roadmap', icon: '⌁' },
+  { id: 'my-roadmaps', label: 'My Roadmaps', icon: '▤' },
   { id: 'projects', label: 'Projects', icon: '▣' },
   { id: 'tracker', label: 'Topic Tracker', icon: '✓' },
 ];
@@ -82,7 +83,7 @@ export function Sidebar({
           <span className="track-dot" />
 
           <div>
-            <strong>Progress saved locally</strong>
+            <strong>Legacy tracker saved locally</strong>
             <small>Your browser · This device</small>
           </div>
         </div>
