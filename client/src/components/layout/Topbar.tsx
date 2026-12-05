@@ -19,6 +19,7 @@ const pageLabels: Record<View, string> = {
   overview: 'Overview',
   stack: 'Tech Stack',
   roadmap: 'Roadmap',
+  'my-roadmaps': 'My Roadmaps',
   projects: 'Projects',
   tracker: 'Topic Tracker',
 };
@@ -52,7 +53,7 @@ export function Topbar({
       <div className="top-actions">
         <span className="save-indicator">
           <span className="save-dot" />
-          Saved on this device
+          Legacy progress saved locally
         </span>
 
         <button className="secondary-btn" onClick={onExport}>

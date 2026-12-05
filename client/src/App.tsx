@@ -13,6 +13,7 @@ import { Topbar } from './components/layout/Topbar';
 import { Overview } from './pages/Overview';
 import { TechStack } from './pages/TechStack';
 import { Roadmap } from './pages/Roadmap';
+import { RoadmapLibrary } from './pages/RoadmapLibrary';
 import { Projects } from './pages/Projects';
 import { TopicTracker } from './pages/TopicTracker';
 import { useProgress } from './hooks/useProgress';
@@ -175,6 +176,10 @@ function App() {
             />
           )}
 
+          {currentView === 'my-roadmaps' && (
+            <RoadmapLibrary userId={session.data.user.id} />
+          )}
+
           {currentView === 'projects' && (
             <Projects
               features={progress.progress.features}
@@ -195,7 +200,7 @@ function App() {
         </main>
 
         <footer className="footer">
-          Your learning progress stays in your browser until account sync is implemented.
+          Your legacy learning tracker is saved in this browser. My Roadmaps are synced to your account.
           <span>BUILT TO KEEP YOU MOVING</span>
         </footer>
       </div>
